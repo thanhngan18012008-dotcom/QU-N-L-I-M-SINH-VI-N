@@ -99,7 +99,7 @@ with st.expander("Xem thông báo từng sinh viên (kiểu in trên Colab)"):
 # Footer chữ nhỏ ở cuối trang
 st.markdown(
     "<p style='font-size: 12px; color: gray; text-align: center; margin-top: 32px;'>"
-    "Người tạo ứng dụng: Nguyễn Thị Thanh Ngân - MSSV: [Điền MSSV của bạn]"
+    "Người tạo ứng dụng: Nguyễn Thị Thanh Ngân - MSSV: 045308001855"
     "</p>",
     unsafe_allow_html=True,
 )
