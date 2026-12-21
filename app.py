@@ -35,7 +35,16 @@ for sv in ds:
     sv.append(tong_ket)
     sv.append(xep_loai)
 
-# #4 Thống kê
+df = pd.DataFrame(
+    ds,
+    columns=["Họ tên", "Chuyên cần", "Giữa kỳ", "Cuối kỳ", "Tổng kết", "Xếp loại"],
+)
+
+# 1. Bảng điểm
+st.subheader("1. Bảng điểm của 10 sinh viên")
+st.dataframe(df, use_container_width=True, hide_index=True)
+
+# 2. Thống kê lớp học
 diem_tb = sum(sv[4] for sv in ds) / len(ds)
 sv_cao_nhat = ds[0]
 sv_thap_nhat = ds[0]
@@ -48,35 +57,33 @@ for sv in ds:
     if sv[4] >= 5.0:
         so_dat += 1
 
-# Tạo DataFrame hiển thị bảng điểm
-df = pd.DataFrame(
-    ds,
-    columns=["Họ tên", "Chuyên cần", "Giữa kỳ", "Cuối kỳ", "Tổng kết", "Xếp loại"],
+st.subheader("2. Thống kê lớp học")
+st.markdown(
+    f"""
+- **Điểm trung bình của lớp:** {diem_tb:.2f}
+- **Sinh viên có điểm cao nhất:** {sv_cao_nhat[0]} ({sv_cao_nhat[4]} điểm)
+- **Sinh viên có điểm thấp nhất:** {sv_thap_nhat[0]} ({sv_thap_nhat[4]} điểm)
+- **Số sinh viên đạt (điểm ≥ 5):** {so_dat} sinh viên
+"""
 )
 
-st.subheader("Bảng điểm của 10 sinh viên")
-st.dataframe(df, use_container_width=True, hide_index=True)
-
-col1, col2, col3, col4 = st.columns(4)
-col1.metric("Điểm TB lớp", f"{diem_tb:.2f}")
-col2.metric("Cao nhất", f"{sv_cao_nhat[0]} ({sv_cao_nhat[4]})")
-col3.metric("Thấp nhất", f"{sv_thap_nhat[0]} ({sv_thap_nhat[4]})")
-col4.metric("Số SV đạt", f"{so_dat}/{len(ds)}")
-
-# Selectbox chọn sinh viên
-st.subheader("Tra cứu điểm từng sinh viên")
+# 3. Tra cứu điểm từng sinh viên
+st.subheader("3. Tra cứu điểm từng sinh viên")
 ten_chon = st.selectbox("Chọn sinh viên", [sv[0] for sv in ds])
 sv_chon = next(sv for sv in ds if sv[0] == ten_chon)
 
-st.write(f"**{tieude[0]}** {sv_chon[0]}")
-st.write(f"**{tieude[1]}** {sv_chon[1]}")
-st.write(f"**{tieude[2]}** {sv_chon[2]}")
-st.write(f"**{tieude[3]}** {sv_chon[3]}")
-st.write(f"**{tieude[4]}** {sv_chon[4]}")
-st.write(f"**{tieude[5]}** {sv_chon[5]}")
+st.markdown(
+    f"""
+- **{tieude[1]}** {sv_chon[1]}
+- **{tieude[2]}** {sv_chon[2]}
+- **{tieude[3]}** {sv_chon[3]}
+- **{tieude[4]}** {sv_chon[4]}
+- **{tieude[5]}** {sv_chon[5]}
+"""
+)
 
-# Biểu đồ cột điểm tổng kết
-st.subheader("Biểu đồ điểm tổng kết")
+# 4. Biểu đồ cột điểm tổng kết
+st.subheader("4. Biểu đồ cột điểm tổng kết")
 fig, ax = plt.subplots(figsize=(8, 5))
 ax.barh(df["Họ tên"][::-1], df["Tổng kết"][::-1])
 ax.set_title("Biểu đồ điểm tổng kết của 10 sinh viên")
@@ -85,16 +92,6 @@ ax.set_ylabel("Sinh viên")
 ax.set_xlim(0, 10)
 plt.tight_layout()
 st.pyplot(fig)
-
-# Thông báo qua môn / trượt môn gọn dưới phần tra cứu (tuỳ chọn)
-with st.expander("Xem thông báo từng sinh viên (kiểu in trên Colab)"):
-    for sv in ds:
-        trang_thai = (
-            "Bạn đã qua môn. Xin chúc mừng bạn"
-            if sv[4] >= 5.0
-            else "Bạn trượt rồi. Lần sau cố gắng hơn nhé!"
-        )
-        st.write(f"- **{sv[0]}** ({sv[4]} - {sv[5]}): {trang_thai}")
 
 # Footer chữ nhỏ ở cuối trang
 st.markdown(
